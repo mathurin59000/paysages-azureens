@@ -286,6 +286,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         </section>
 
         {/* Tarifs indicatifs */}
+        {city.pricing && (
         <section
           aria-labelledby="pricing-title"
           className="py-24 md:py-32 bg-gradient-sand"
@@ -308,10 +309,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
             <AnimatedSection>
               <div className="bg-background rounded-sm border border-border overflow-hidden">
-                {city.pricing.items.map((item, i) => (
+                {city.pricing.items.map((item, i, items) => (
                   <div
                     key={item.service}
-                    className={`flex items-center justify-between px-8 py-4 gap-4 ${i !== city.pricing.items.length - 1 ? "border-b border-border" : ""}`}
+                    className={`flex items-center justify-between px-8 py-4 gap-4 ${i !== items.length - 1 ? "border-b border-border" : ""}`}
                   >
                     <div>
                       <p className="font-body text-sm font-semibold text-foreground">{item.service}</p>
@@ -331,8 +332,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </AnimatedSection>
           </div>
         </section>
+        )}
 
         {/* Témoignages */}
+        {city.testimonials && (
         <section
           aria-labelledby="testimonials-title"
           className="py-24 md:py-32 bg-background"
@@ -369,6 +372,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </div>
           </div>
         </section>
+        )}
 
         {/* FAQ */}
         <section

@@ -7,6 +7,7 @@ import WhyUsSection from "@/app/components/WhyUsSection";
 import ContactSection from "@/app/components/ContactSection";
 import Footer from "@/app/components/Footer";
 import ReviewsSection from "@/app/components/ReviewsSection";
+import { otherCommunes } from "@/app/lib/cities";
 import logoImg from "@/assets/logo_round_288x288.webp";
 import heroImg from "@/assets/hero-garden.webp";
 import { Metadata, Viewport } from "next";
@@ -88,6 +89,7 @@ function HomePageSchema() {
           { "@type": "City", "name": "Cannes",  "sameAs": "https://www.wikidata.org/wiki/Q39984"  },
           { "@type": "City", "name": "Antibes", "sameAs": "https://www.wikidata.org/wiki/Q126898" },
           { "@type": "City", "name": "Grasse",  "sameAs": "https://www.wikidata.org/wiki/Q173705" },
+          ...["Mouans-Sartoux", "Théoule-sur-Mer", ...otherCommunes].map((name) => ({ "@type": "City", name })),
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",

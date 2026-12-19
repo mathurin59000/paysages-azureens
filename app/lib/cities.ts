@@ -18,12 +18,12 @@ export type CityData = {
     areas: { name: string; description: string }[];
   };
   services: { name: string; description: string }[];
-  pricing: {
+  pricing?: {
     intro: string;
     items: { service: string; range: string; note?: string }[];
     disclaimer: string;
   };
-  testimonials: {
+  testimonials?: {
     author: string;
     location: string;
     service: string;
@@ -540,7 +540,206 @@ export const cities: Record<string, CityData> = {
       },
     ],
   },
+
+  "mouans-sartoux": {
+    slug: "mouans-sartoux",
+    name: "Mouans-Sartoux",
+    department: "Alpes-Maritimes",
+    postalCode: "06370",
+    geo: { latitude: "43.6206", longitude: "6.9725" },
+    metaTitle: "Paysagiste Mouans-Sartoux — Jardin | Paysages Azuréens",
+    metaDescription:
+      "Paysagiste installé à Mouans-Sartoux : création de jardins méditerranéens, entretien, taille et débroussaillement. Devis gratuit sous 24h.",
+    h1: "Paysagiste à Mouans-Sartoux — Votre jardinier de proximité",
+    intro:
+      "Paysages Azuréens est installé à Mouans-Sartoux, chemin Thomas et Pallanca. Nous créons, aménageons et entretenons les jardins de la commune et de ses voisines, entre Cannes et Grasse.",
+    context:
+      "À mi-chemin entre le littoral cannois et les collines de Grasse, Mouans-Sartoux mêle un centre ancien aux rues en damier, des quartiers de maisons avec jardin et des secteurs boisés de pins et de chênes. Les étés y sont secs et les nuits d'hiver plus fraîches qu'en bord de mer : le choix des végétaux et la gestion de l'eau comptent autant que le dessin du jardin.",
+    specificities: [
+      {
+        title: "Une entreprise sur place",
+        description:
+          "Notre adresse est à Mouans-Sartoux. Pour un entretien régulier ou une visite avant devis, nous sommes à quelques minutes de chez vous.",
+      },
+      {
+        title: "Des étés secs, des hivers frais",
+        description:
+          "Olivier, lavande, romarin, ciste ou arbousier supportent la sécheresse comme les petites gelées. Les agrumes et le bougainvillier demandent un emplacement abrité, plein sud.",
+      },
+      {
+        title: "Débroussaillement près des bois",
+        description:
+          "À proximité des zones boisées, le débroussaillement autour des habitations est une obligation légale. Nous pouvons l'intégrer à l'entretien de votre terrain.",
+      },
+    ],
+    neighborhoods: {
+      intro:
+        "Nous nous déplaçons dans toute la commune et dans les villes voisines, pour un chantier complet comme pour un entretien ponctuel.",
+      areas: [
+        {
+          name: "Centre de Mouans-Sartoux",
+          description:
+            "Courettes, terrasses et petits jardins de village : plantes en bacs, grimpantes et coins d'ombre pour tirer parti de chaque mètre carré.",
+        },
+        {
+          name: "Quartiers résidentiels et secteurs boisés",
+          description:
+            "Jardins de maisons et de villas : tonte, taille de haies, massifs, arrosage automatique et débroussaillement des abords.",
+        },
+        {
+          name: "Mougins & Le Cannet",
+          description:
+            "Vers Cannes, création et entretien de jardins de villas et d'abords de piscine.",
+        },
+        {
+          name: "Valbonne, Opio & Châteauneuf",
+          description:
+            "Vers l'arrière-pays, jardins en restanques, oliviers et plantations adaptées à des hivers plus frais.",
+        },
+      ],
+    },
+    services: [
+      {
+        name: "Création de jardin à Mouans-Sartoux",
+        description:
+          "Conception du jardin, choix des végétaux, terrasses, allées et plantations, avec une palette adaptée au terrain et à l'exposition.",
+      },
+      {
+        name: "Entretien de jardin à Mouans-Sartoux",
+        description:
+          "Tonte, taille de haies et d'oliviers, désherbage, nettoyage saisonnier et débroussaillement, en contrat régulier ou en intervention ponctuelle.",
+      },
+      {
+        name: "Aménagement extérieur à Mouans-Sartoux",
+        description:
+          "Abords de piscine, allées, éclairage de jardin et arrosage automatique pour profiter de votre extérieur toute l'année.",
+      },
+    ],
+    faq: [
+      {
+        question: "Êtes-vous vraiment basés à Mouans-Sartoux ?",
+        answer:
+          "Oui, notre adresse est le 232 chemin Thomas et Pallanca, 06370 Mouans-Sartoux. Nous intervenons dans toute la commune et dans les villes voisines.",
+      },
+      {
+        question: "Dans quelles communes autour de Mouans-Sartoux intervenez-vous ?",
+        answer:
+          "Nous intervenons notamment à Mougins, Le Cannet, Cannes, Mandelieu-la-Napoule, Théoule-sur-Mer, Grasse, Valbonne, Opio, Châteauneuf et Le Bar-sur-Loup.",
+      },
+      {
+        question: "Le débroussaillement est-il obligatoire à Mouans-Sartoux ?",
+        answer:
+          "Les terrains situés dans un bois ou à moins de 200 mètres d'un bois sont soumis aux obligations légales de débroussaillement, en général sur 50 mètres autour des constructions. La mairie peut vous confirmer si votre parcelle est concernée.",
+      },
+    ],
+  },
+
+  "theoule-sur-mer": {
+    slug: "theoule-sur-mer",
+    name: "Théoule-sur-Mer",
+    department: "Alpes-Maritimes",
+    postalCode: "06590",
+    geo: { latitude: "43.5086", longitude: "6.9403" },
+    metaTitle: "Paysagiste Théoule-sur-Mer — Aménagement paysager",
+    metaDescription:
+      "Aménagement paysager à Théoule-sur-Mer : jardins en pente, plantes résistantes aux embruns, entretien et débroussaillement. Devis gratuit sous 24h.",
+    h1: "Paysagiste à Théoule-sur-Mer — Aménagement paysager entre mer et Estérel",
+    intro:
+      "Paysages Azuréens conçoit, aménage et entretient des jardins à Théoule-sur-Mer. Pente, embruns, roche affleurante : nous partons des contraintes du terrain pour créer un extérieur durable et facile à vivre.",
+    context:
+      "Adossée aux roches rouges de l'Estérel, Théoule-sur-Mer est bâtie à flanc de colline, face au golfe de la Napoule. Contrairement aux sols calcaires fréquents dans l'arrière-pays, ceux de l'Estérel sont d'origine volcanique et plutôt acides : mimosa, arbousier, bruyère ou chêne-liège y poussent naturellement. Le vent chargé de sel et la sécheresse estivale guident le reste du choix des plantes.",
+    specificities: [
+      {
+        title: "Jardins en pente",
+        description:
+          "Paliers, cheminements et plantes couvre-sol rendent la pente praticable, retiennent la terre et limitent le ruissellement lors des fortes pluies d'automne.",
+      },
+      {
+        title: "Plantes face aux embruns",
+        description:
+          "Pittosporum, agave, romarin ou lentisque supportent le vent salé. Placés en première ligne, ils protègent les végétaux plus fragiles.",
+      },
+      {
+        title: "Au contact du massif boisé",
+        description:
+          "La proximité de l'Estérel rend le débroussaillement essentiel. Des plantations espacées et bien entretenues limitent la propagation d'un feu.",
+      },
+    ],
+    neighborhoods: {
+      intro:
+        "Du village aux hauteurs de la Corniche d'Or, chaque secteur a son exposition et ses accès. Nous en tenons compte dès la visite.",
+      areas: [
+        {
+          name: "Centre et bord de mer",
+          description:
+            "Terrasses, balcons et petits jardins exposés aux embruns : bacs, plantes persistantes et arrosage économe.",
+        },
+        {
+          name: "Miramar & La Galère",
+          description:
+            "Terrains pentus avec vue sur la mer : jardins en paliers et plantations basses qui préservent la vue.",
+        },
+        {
+          name: "Hauteurs de Théoule",
+          description:
+            "Parcelles en lisière de l'Estérel : végétation locale, débroussaillement et entretien régulier.",
+        },
+        {
+          name: "Mandelieu-la-Napoule",
+          description:
+            "Commune voisine où nous intervenons aussi, pour la création comme pour l'entretien de jardins.",
+        },
+      ],
+    },
+    services: [
+      {
+        name: "Aménagement paysager à Théoule-sur-Mer",
+        description:
+          "Jardins en paliers, allées, abords de piscine, éclairage et arrosage automatique, pensés pour les terrains en pente.",
+      },
+      {
+        name: "Création de jardin à Théoule-sur-Mer",
+        description:
+          "Conception et plantation de jardins méditerranéens sobres en eau, avec des végétaux adaptés au sel et au vent.",
+      },
+      {
+        name: "Entretien de jardin à Théoule-sur-Mer",
+        description:
+          "Taille, désherbage, nettoyage saisonnier et débroussaillement, en contrat régulier ou en intervention ponctuelle, y compris pour les résidences secondaires.",
+      },
+    ],
+    faq: [
+      {
+        question: "Quelles plantes choisir pour un jardin en bord de mer à Théoule-sur-Mer ?",
+        answer:
+          "Privilégiez des plantes qui tolèrent le sel et la sécheresse : pittosporum, lentisque, romarin, agave ou tamaris. En retrait du bord de mer, le mimosa et l'arbousier se plaisent dans les sols acides de l'Estérel.",
+      },
+      {
+        question: "Peut-on aménager un jardin en forte pente ?",
+        answer:
+          "Oui. Selon la pente et l'accès, on combine des paliers, des cheminements et des plantes couvre-sol qui retiennent la terre. Une visite permet de définir la solution adaptée et d'établir un devis gratuit.",
+      },
+      {
+        question: "Dois-je débroussailler mon terrain à Théoule-sur-Mer ?",
+        answer:
+          "Les terrains situés dans un bois ou à moins de 200 mètres d'un bois sont soumis aux obligations légales de débroussaillement, en général sur 50 mètres autour des constructions. La mairie peut vous confirmer les règles applicables à votre parcelle.",
+      },
+    ],
+  },
 };
+
+// Communes desservies sans page dédiée
+export const otherCommunes = [
+  "Mougins",
+  "Le Cannet",
+  "Mandelieu-la-Napoule",
+  "Valbonne",
+  "Opio",
+  "Châteauneuf",
+  "Le Bar-sur-Loup",
+  "Biot",
+  "Villeneuve-Loubet",
+];
 
 export const getAllCitySlugs = () => Object.keys(cities);
 export const getCityData = (slug: string): CityData | undefined => cities[slug];
