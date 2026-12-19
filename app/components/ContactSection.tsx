@@ -7,12 +7,14 @@ import { Mail, Phone, MapPin } from "lucide-react";
 const ContactSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     try {
       setIsSubmitting(true);
+      setError("");
 
       const form = e.currentTarget;
       const formData = new FormData(form);
@@ -24,7 +26,7 @@ const ContactSection = () => {
         message: (formData.get("message") || "").toString(),
       };
 
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -32,10 +34,12 @@ const ContactSection = () => {
         body: JSON.stringify(payload),
       });
 
+      if (!res.ok) throw new Error(`Contact API: ${res.status}`);
+
       setSubmitted(true);
     } catch (err) {
       console.error(err);
-      setSubmitted(false);
+      setError("Votre demande n'a pas pu être envoyée. Réessayez, ou appelez-nous au 06 46 80 09 12.");
     } finally {
       setIsSubmitting(false);
     }
@@ -82,16 +86,20 @@ const ContactSection = () => {
                 <input
                   name="phone"
                   type="tel"
-                  placeholder="Votre téléphone"
+                  placeholder="Votre téléphone (facultatif)"
                   className="w-full px-4 py-3 bg-muted border border-border rounded-sm font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
                 />
                 <textarea
                   name="message"
                   required
                   rows={5}
+                  maxLength={2000}
                   placeholder="Décrivez votre projet..."
                   className="w-full px-4 py-3 bg-muted border border-border rounded-sm font-body text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
                 />
+                {error && (
+                  <p role="alert" className="font-body text-sm text-red-700">{error}</p>
+                )}
                 <button
                   type="submit"
                   disabled={isSubmitting}

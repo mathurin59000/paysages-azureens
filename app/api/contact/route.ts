@@ -15,9 +15,9 @@ export async function POST(req: NextRequest) {
     const { name, email, phone, message } = body;
 
     // Validation basique
-    if (!name || !email || !phone || !message) {
+    if (!name || !email || !message) {
       return NextResponse.json(
-        { error: "Tous les champs sont requis." },
+        { error: "Nom, email et message sont requis." },
         { status: 400 }
       );
     }
@@ -59,8 +59,11 @@ export async function POST(req: NextRequest) {
       }),
     ]);
 
-    if (clientEmail.error || ownerEmail.error) {
-      console.error("Resend errors:", clientEmail.error, ownerEmail.error);
+    // La confirmation au client est secondaire : la demande est bien reçue sans elle
+    if (clientEmail.error) console.error("Resend client error:", clientEmail.error);
+
+    if (ownerEmail.error) {
+      console.error("Resend owner error:", ownerEmail.error);
       return NextResponse.json(
         { error: "Erreur lors de l'envoi de l'email." },
         { status: 500 }
