@@ -1,10 +1,11 @@
-FROM node:24-alpine AS base
+FROM node:26-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 RUN apk add --no-cache libc6-compat
-RUN corepack enable
+# Corepack is no longer bundled with Node since v25
+RUN npm install -g corepack && corepack enable
 WORKDIR /app
 
 # Install dependencies based on the preferred package manager
@@ -28,7 +29,8 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 ENV NEXT_TELEMETRY_DISABLED 1
 
-RUN corepack enable
+# Corepack is no longer bundled with Node since v25
+RUN npm install -g corepack && corepack enable
 
 RUN \
   if [ -f yarn.lock ]; then yarn run build; \
@@ -40,6 +42,10 @@ RUN \
 # Production image, copy all the files and run next
 FROM base AS runner
 WORKDIR /app
+
+# Apply Alpine security fixes and drop npm, unused at runtime
+RUN apk upgrade --no-cache && \
+  rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 ENV NODE_ENV production
 # Uncomment the following line in case you want to disable telemetry during runtime.
