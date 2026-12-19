@@ -1,6 +1,6 @@
 import AnimatedSection from "@/app/components/AnimatedSection";
 import Link from "next/link";
-import { cities } from "@/app/lib/cities";
+import { cities, otherCommunes } from "@/app/lib/cities";
 import { Sprout, Scissors, TreePine, Ruler, Handshake } from "lucide-react";
 
 const services = [
@@ -76,6 +76,9 @@ const ServicesSection = () => (
             </li>
           ))}
         </ul>
+        <p className="font-body text-sm text-muted-foreground mt-6 max-w-2xl mx-auto leading-relaxed">
+          Nous intervenons aussi à {otherCommunes.slice(0, -1).join(", ")} et {otherCommunes.at(-1)}.
+        </p>
       </nav>
     </div>
   </section>
