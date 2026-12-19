@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  pull_request:
+  # Appelé par deploy.yml avant chaque déploiement
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Repo public : ne jamais exécuter le code d'une PR sur le runner self-hosted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # Version de pnpm lue dans package.json (packageManager)
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      # next build vérifie aussi les types TypeScript
+      - run: pnpm build
+        env:
+          # Valeur factice : Resend exige une clé dès le build
+          RESEND_API_KEY: re_ci_dummy
