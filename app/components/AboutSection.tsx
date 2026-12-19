@@ -13,10 +13,10 @@ const AboutSection = () => (
       <AnimatedSection className="text-center mb-16">
         <p className="font-body text-sm tracking-widest uppercase text-muted-foreground mb-3">À propos</p>
         <h2 className="font-heading text-3xl md:text-5xl font-semibold text-foreground mb-6">
-          L'art du paysage méditerranéen
+          L&apos;art du paysage méditerranéen
         </h2>
         <p className="font-body text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          Paysages Azuréens est une entreprise de paysagisme spécialisée dans la création et l'entretien de jardins sur la Côte d'Azur. Notre savoir-faire artisanal allie esthétique, durabilité et respect de l'environnement pour sublimer chaque espace extérieur.
+          Paysages Azuréens est une entreprise de paysagisme spécialisée dans la création et l&apos;entretien de jardins sur la Côte d&apos;Azur. Notre savoir-faire artisanal allie esthétique, durabilité et respect de l&apos;environnement pour sublimer chaque espace extérieur.
         </p>
       </AnimatedSection>
 

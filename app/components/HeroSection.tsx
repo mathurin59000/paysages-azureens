@@ -35,7 +35,7 @@ const HeroSection = () => (
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.3 }}
       >
-        Création & Entretien de Jardins Méditerranéens sur la Côte d'Azur
+        Création & Entretien de Jardins Méditerranéens sur la Côte d&apos;Azur
       </motion.h1>
       <motion.p
         className="font-body text-cream/80 text-lg md:text-xl mb-10 font-light max-w-xl mx-auto"
@@ -43,7 +43,7 @@ const HeroSection = () => (
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.5 }}
       >
-        Paysagiste d'exception sur la Côte d'Azur. Création, entretien et aménagement de jardins méditerranéens.
+        Paysagiste d&apos;exception sur la Côte d&apos;Azur. Création, entretien et aménagement de jardins méditerranéens.
       </motion.p>
       <motion.a
         href="#contact"

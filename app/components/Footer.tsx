@@ -24,7 +24,7 @@ const Footer = () => {
           <div>
             <Image src={logo} alt="Paysages Azuréens" className="h-16 w-auto mb-4" />
             <p className="font-body text-sm text-cream/60 leading-relaxed">
-              Paysagiste sur la Côte d'Azur. Création, entretien et aménagement de jardins méditerranéens d'exception.
+              Paysagiste sur la Côte d&apos;Azur. Création, entretien et aménagement de jardins méditerranéens d&apos;exception.
             </p>
           </div>
 
@@ -63,7 +63,7 @@ const Footer = () => {
 
         <div className="border-t border-cream/10 pt-6 text-center">
           <p className="font-body text-xs text-cream/40">
-            © {new Date().getFullYear()} Paysages Azuréens — Paysagiste Côte d'Azur. Tous droits réservés.
+            © {new Date().getFullYear()} Paysages Azuréens — Paysagiste Côte d&apos;Azur. Tous droits réservés.
           </p>
         </div>
       </div>
