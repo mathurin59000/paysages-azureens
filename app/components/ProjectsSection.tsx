@@ -76,7 +76,7 @@ const ProjectsSection = () => {
 
         <AnimatedSection className="mt-12 text-center">
           <p className="font-body text-muted-foreground text-sm leading-relaxed max-w-2xl mx-auto">
-            Découvrez notre portfolio complet de réalisations en aménagement paysager, création de jardins méditerranéens et entretien d'espaces verts sur la Côte d'Azur. Chaque projet est unique et reflète notre engagement envers l'excellence et le respect de la nature.
+            Découvrez notre portfolio complet de réalisations en aménagement paysager, création de jardins méditerranéens et entretien d&apos;espaces verts sur la Côte d&apos;Azur. Chaque projet est unique et reflète notre engagement envers l&apos;excellence et le respect de la nature.
           </p>
         </AnimatedSection>
       </div>

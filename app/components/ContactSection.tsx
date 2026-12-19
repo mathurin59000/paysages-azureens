@@ -121,8 +121,8 @@ const ContactSection = () => {
             <div className="flex gap-4 items-start">
               <MapPin className="w-5 h-5 text-primary mt-0.5" strokeWidth={1.5} />
               <div>
-                <h4 className="font-heading text-base font-semibold text-foreground">Zone d'intervention</h4>
-                <p className="font-body text-muted-foreground text-sm">Nice, Cannes, Antibes, Grasse<br/>et toute la Côte d'Azur</p>
+                <h4 className="font-heading text-base font-semibold text-foreground">Zone d&apos;intervention</h4>
+                <p className="font-body text-muted-foreground text-sm">Nice, Cannes, Antibes, Grasse<br/>et toute la Côte d&apos;Azur</p>
               </div>
             </div>
           </AnimatedSection>

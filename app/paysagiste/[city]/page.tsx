@@ -474,7 +474,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <div className="container max-w-5xl">
             <AnimatedSection className="text-center mb-10">
               <p className="font-body text-sm tracking-widest uppercase text-muted-foreground mb-3">
-                Zone d'intervention
+                Zone d&apos;intervention
               </p>
               <h2 className="font-heading text-2xl md:text-3xl font-semibold text-foreground flex items-center justify-center gap-2">
                 <MapPin className="w-5 h-5 text-primary" strokeWidth={1.5} />
