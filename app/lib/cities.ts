@@ -41,7 +41,7 @@ export const cities: Record<string, CityData> = {
     geo: { latitude: "43.7102", longitude: "7.2620" },
     metaTitle: "Paysagiste Nice — Création & Entretien Jardin | Paysages Azuréens",
     metaDescription:
-      "Paysagiste à Nice : création de jardins méditerranéens, entretien, aménagement extérieur. Devis gratuit sous 24h. Plus de 10 ans d'expérience sur Nice et les Alpes-Maritimes.",
+      "Paysagiste à Nice : création de jardins méditerranéens, entretien et aménagement extérieur, de Cimiez à Fabron. Devis gratuit sous 24h.",
     h1: "Paysagiste à Nice — Jardins méditerranéens d'exception",
     intro:
       "Vous recherchez un paysagiste de confiance à Nice ? Paysages Azuréens intervient dans toute la ville et ses environs pour créer, aménager et entretenir vos espaces extérieurs. Nous combinons savoir-faire artisanal et connaissance approfondie du micro-climat niçois pour sublimer chaque jardin, de la terrasse d'appartement au parc de villa.",
@@ -168,7 +168,7 @@ export const cities: Record<string, CityData> = {
     geo: { latitude: "43.5528", longitude: "7.0174" },
     metaTitle: "Paysagiste Cannes — Création & Entretien Jardin | Paysages Azuréens",
     metaDescription:
-      "Paysagiste à Cannes : jardins de prestige, entretien et aménagement paysager sur la Croisette et ses environs. Devis gratuit. Expertise méditerranéenne depuis plus de 10 ans.",
+      "Paysagiste à Cannes : création de jardins de prestige, entretien et aménagement paysager, de la Californie à Théoule-sur-Mer. Devis gratuit sous 24h.",
     h1: "Paysagiste à Cannes — Jardins de prestige sur la Côte d'Azur",
     intro:
       "Paysages Azuréens réalise et entretient des jardins d'exception à Cannes et sur toute la Côte d'Azur cannoise. Villas de la Californie, propriétés du Cannet, résidences du bord de mer — nous adaptons notre expertise à chaque standing et chaque projet. Notre connaissance du tissu immobilier cannois nous permet de concevoir des espaces extérieurs qui valorisent réellement votre bien.",
@@ -211,9 +211,9 @@ export const cities: Record<string, CityData> = {
             "Villages perchés de l'arrière-pays cannois avec des propriétés de caractère. Jardins méditerranéens authentiques, restanques, oliveraies et espaces fleuris.",
         },
         {
-          name: "Mandelieu-la-Napoule",
+          name: "Mandelieu-la-Napoule & Théoule-sur-Mer",
           description:
-            "Station balnéaire au bord de la mer avec des jardins soumis aux embruns. Sélection végétale adaptée et aménagements pour profiter du cadre maritime.",
+            "Aménagement paysager de jardins en bord de mer, soumis aux embruns et souvent en pente aux portes de l'Estérel. Sélection végétale adaptée et aménagements pour profiter du cadre maritime.",
         },
       ],
     },
@@ -272,7 +272,7 @@ export const cities: Record<string, CityData> = {
       {
         question: "Intervenez-vous sur les Îles de Lérins ou en bateau ?",
         answer:
-          "Non, nous n'intervenons pas sur les îles. Notre zone d'intervention couvre Cannes, Le Cannet, Mougins, Mandelieu-la-Napoule et les communes environnantes.",
+          "Non, nous n'intervenons pas sur les îles. Notre zone d'intervention couvre Cannes, Le Cannet, Mougins, Mandelieu-la-Napoule, Théoule-sur-Mer et les communes environnantes.",
       },
       {
         question: "Proposez-vous des contrats d'entretien pour propriétaires absents ?",

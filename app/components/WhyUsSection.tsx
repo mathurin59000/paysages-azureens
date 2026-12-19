@@ -19,8 +19,8 @@ const WhyUsSection = () => (
       </AnimatedSection>
 
       <div className="grid sm:grid-cols-2 gap-8">
-        {points.map((p, i) => (
-          <AnimatedSection key={p.title} delay={i * 0.1} className="flex gap-5">
+        {points.map((p) => (
+          <AnimatedSection key={p.title} className="flex gap-5">
             <div className="flex-shrink-0 w-12 h-12 rounded-full bg-secondary flex items-center justify-center">
               <p.icon className="w-5 h-5 text-primary" strokeWidth={1.5} />
             </div>

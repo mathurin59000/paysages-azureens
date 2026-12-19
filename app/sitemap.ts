@@ -1,25 +1,11 @@
 import { MetadataRoute } from "next";
 import { getAllCitySlugs } from "@/app/lib/cities";
 
+const BASE_URL = "https://paysages-azureens.fr";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://paysages-azureens.fr";
-  const now = new Date();
-
-  const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 1.0,
-    },
+  return [
+    { url: BASE_URL },
+    ...getAllCitySlugs().map((slug) => ({ url: `${BASE_URL}/paysagiste-${slug}` })),
   ];
-
-  const cityPages: MetadataRoute.Sitemap = getAllCitySlugs().map((slug) => ({
-    url: `${baseUrl}/paysagiste-${slug}`,
-    lastModified: now,
-    changeFrequency: "monthly",
-    priority: 0.8,
-  }));
-
-  return [...staticPages, ...cityPages];
 }

@@ -1,4 +1,6 @@
 import AnimatedSection from "@/app/components/AnimatedSection";
+import Link from "next/link";
+import { cities } from "@/app/lib/cities";
 import { Sprout, Scissors, TreePine, Ruler, Handshake } from "lucide-react";
 
 const services = [
@@ -22,7 +24,7 @@ const services = [
   },
   {
     icon: Ruler,
-    title: "Développement de projet",
+    title: "Conception de jardin",
     desc: "Étude de faisabilité, plans techniques et coordination des travaux d'aménagement extérieur.",
     benefit: "Un projet structuré, livré dans les délais.",
   },
@@ -48,8 +50,8 @@ const ServicesSection = () => (
       </AnimatedSection>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((s, i) => (
-          <AnimatedSection key={s.title} delay={i * 0.1}>
+        {services.map((s) => (
+          <AnimatedSection key={s.title}>
             <div className="bg-background rounded-sm p-8 h-full border border-border hover:shadow-lg transition-shadow duration-300">
               <s.icon className="w-8 h-8 text-primary mb-5" strokeWidth={1.5} />
               <h3 className="font-heading text-xl font-semibold text-foreground mb-3">{s.title}</h3>
@@ -59,6 +61,22 @@ const ServicesSection = () => (
           </AnimatedSection>
         ))}
       </div>
+
+      <nav aria-label="Villes d'intervention" className="mt-12 text-center">
+        <h3 className="font-heading text-xl font-semibold text-foreground mb-4">Votre paysagiste près de chez vous</h3>
+        <ul className="flex flex-wrap justify-center gap-3">
+          {Object.values(cities).map(({ slug, name }) => (
+            <li key={slug}>
+              <Link
+                href={`/paysagiste-${slug}`}
+                className="inline-block px-5 py-2 border border-border rounded-sm font-body text-sm text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors duration-200"
+              >
+                Paysagiste à {name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </section>
 );

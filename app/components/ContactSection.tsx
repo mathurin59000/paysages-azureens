@@ -103,25 +103,25 @@ const ContactSection = () => {
             )}
           </AnimatedSection>
 
-          <AnimatedSection delay={0.2} className="md:col-span-2 space-y-8">
+          <AnimatedSection className="md:col-span-2 space-y-8">
             <div className="flex gap-4 items-start">
               <Mail className="w-5 h-5 text-primary mt-0.5" strokeWidth={1.5} />
               <div>
-                <h4 className="font-heading text-base font-semibold text-foreground">Email</h4>
-                <p className="font-body text-muted-foreground text-sm">contact@paysages-azureens.fr</p>
+                <h3 className="font-heading text-base font-semibold text-foreground">Email</h3>
+                <a href="mailto:contact@paysages-azureens.fr" className="font-body text-muted-foreground text-sm hover:text-primary">contact@paysages-azureens.fr</a>
               </div>
             </div>
             <div className="flex gap-4 items-start">
               <Phone className="w-5 h-5 text-primary mt-0.5" strokeWidth={1.5} />
               <div>
-                <h4 className="font-heading text-base font-semibold text-foreground">Téléphone</h4>
-                <p className="font-body text-muted-foreground text-sm">06 46 80 09 12</p>
+                <h3 className="font-heading text-base font-semibold text-foreground">Téléphone</h3>
+                <a href="tel:+33646800912" className="font-body text-muted-foreground text-sm hover:text-primary">06 46 80 09 12</a>
               </div>
             </div>
             <div className="flex gap-4 items-start">
               <MapPin className="w-5 h-5 text-primary mt-0.5" strokeWidth={1.5} />
               <div>
-                <h4 className="font-heading text-base font-semibold text-foreground">Zone d&apos;intervention</h4>
+                <h3 className="font-heading text-base font-semibold text-foreground">Zone d&apos;intervention</h3>
                 <p className="font-body text-muted-foreground text-sm">Nice, Cannes, Antibes, Grasse<br/>et toute la Côte d&apos;Azur</p>
               </div>
             </div>

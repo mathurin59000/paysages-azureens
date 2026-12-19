@@ -1,5 +1,7 @@
 import logo from "@/assets/logo_round_288x288.webp";
 import Image from "next/image";
+import Link from "next/link";
+import { cities } from "@/app/lib/cities";
 import { InstagramLogoIcon } from '@radix-ui/react-icons'
 import { ForwardRefExoticComponent, RefAttributes } from "react";
 import { IconProps } from "@radix-ui/themes";
@@ -20,7 +22,7 @@ const Footer = () => {
   return (
     <footer className="py-12 bg-foreground">
       <div className="container max-w-6xl">
-        <div className="grid md:grid-cols-3 gap-10 items-start mb-10">
+        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-10 items-start mb-10">
           <div>
             <Image src={logo} alt="Paysages Azuréens" className="h-16 w-auto mb-4" />
             <p className="font-body text-sm text-cream/60 leading-relaxed">
@@ -29,20 +31,33 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-heading text-lg text-cream mb-4">Navigation</h4>
+            <h3 className="font-heading text-lg text-cream mb-4">Navigation</h3>
             <ul className="space-y-2">
               {["Accueil", "À propos", "Services", "Réalisations", "Contact"].map((l) => (
                 <li key={l}>
-                  <a href={`#${l === "À propos" ? "apropos" : l === "Réalisations" ? "projets" : l.toLowerCase()}`} className="font-body text-sm text-cream/60 hover:text-cream transition-colors">
+                  <Link href={`/#${l === "À propos" ? "apropos" : l === "Réalisations" ? "projets" : l.toLowerCase()}`} className="font-body text-sm text-cream/60 hover:text-cream transition-colors">
                     {l}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="font-heading text-lg text-cream mb-4">Suivez-nous</h4>
+            <h3 className="font-heading text-lg text-cream mb-4">Zones d&apos;intervention</h3>
+            <ul className="space-y-2">
+              {Object.values(cities).map(({ slug, name }) => (
+                <li key={slug}>
+                  <Link href={`/paysagiste-${slug}`} className="font-body text-sm text-cream/60 hover:text-cream transition-colors">
+                    Paysagiste {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-heading text-lg text-cream mb-4">Suivez-nous</h3>
             <p className="font-body text-sm text-cream/60 mb-4">Suivez nos réalisations en direct</p>
             <div className="flex gap-4">
               {socialNetworks.map(({ id, label, url, icon: Icon}) => (

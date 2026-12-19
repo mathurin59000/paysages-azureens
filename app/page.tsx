@@ -6,7 +6,7 @@ import ProjectsSection from "@/app/components/ProjectsSection";
 import WhyUsSection from "@/app/components/WhyUsSection";
 import ContactSection from "@/app/components/ContactSection";
 import Footer from "@/app/components/Footer";
-import ReviewsSection, { reviews, AGGREGATE } from "@/app/components/ReviewsSection";
+import ReviewsSection from "@/app/components/ReviewsSection";
 import logoImg from "@/assets/logo_round_288x288.webp";
 import heroImg from "@/assets/hero-garden.webp";
 import { Metadata, Viewport } from "next";
@@ -19,8 +19,8 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: "Paysagiste Côte d'Azur — Devis Gratuit · Paysages Azuréens",
-  description: "Paysages Azuréens, paysagiste sur la Côte d'Azur. Création de jardins méditerranéens, entretien, aménagement extérieur à Nice, Cannes, Antibes. Devis gratuit.",
+  title: "Paysagiste Côte d'Azur — Devis gratuit | Paysages Azuréens",
+  description: "Paysagiste sur la Côte d'Azur : conception, création et entretien de jardins méditerranéens à Nice, Cannes, Antibes et Grasse. Devis gratuit sous 24h.",
 alternates: {
     canonical: "https://paysages-azureens.fr",
   },
@@ -85,9 +85,9 @@ function HomePageSchema() {
         },
         "areaServed": [
           { "@type": "City", "name": "Nice",    "sameAs": "https://www.wikidata.org/wiki/Q33959"  },
-          { "@type": "City", "name": "Cannes",  "sameAs": "https://www.wikidata.org/wiki/Q42714"  },
-          { "@type": "City", "name": "Antibes", "sameAs": "https://www.wikidata.org/wiki/Q159152" },
-          { "@type": "City", "name": "Grasse",  "sameAs": "https://www.wikidata.org/wiki/Q178338" },
+          { "@type": "City", "name": "Cannes",  "sameAs": "https://www.wikidata.org/wiki/Q39984"  },
+          { "@type": "City", "name": "Antibes", "sameAs": "https://www.wikidata.org/wiki/Q126898" },
+          { "@type": "City", "name": "Grasse",  "sameAs": "https://www.wikidata.org/wiki/Q173705" },
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -103,20 +103,6 @@ function HomePageSchema() {
         "slogan": "Donnez vie à vos espaces extérieurs",
         "foundingDate": "2026",
         "sameAs": ["https://www.instagram.com/paysagesazureens"],
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": AGGREGATE.ratingValue,
-          "reviewCount": AGGREGATE.reviewCount,
-          "bestRating": AGGREGATE.bestRating,
-          "worstRating": 1,
-        },
-        "review": reviews.map((r) => ({
-          "@type": "Review",
-          "author": { "@type": "Person", "name": r.author },
-          "reviewRating": { "@type": "Rating", "ratingValue": r.rating, "bestRating": 5, "worstRating": 1 },
-          "reviewBody": r.text,
-          "name": r.service,
-        })),
       },
       {
         "@type": "WebSite",
@@ -141,13 +127,15 @@ const HomePage = () => (
   <>
     <HomePageSchema />
     <Navbar />
-    <HeroSection />
-    <AboutSection />
-    <ServicesSection />
-    <ProjectsSection />
-    <WhyUsSection />
-    <ReviewsSection />
-    <ContactSection />
+    <main>
+      <HeroSection />
+      <AboutSection />
+      <ServicesSection />
+      <ProjectsSection />
+      <WhyUsSection />
+      <ReviewsSection />
+      <ContactSection />
+    </main>
     <Footer />
   </>
 );

@@ -21,8 +21,8 @@ const AboutSection = () => (
       </AnimatedSection>
 
       <div className="grid md:grid-cols-3 gap-8 md:gap-12">
-        {values.map((v, i) => (
-          <AnimatedSection key={v.title} delay={i * 0.15} className="text-center">
+        {values.map((v) => (
+          <AnimatedSection key={v.title} className="text-center">
             <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-secondary flex items-center justify-center">
               <v.icon className="w-6 h-6 text-primary" strokeWidth={1.5} />
             </div>

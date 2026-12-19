@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Lato } from "next/font/google";
 import { Theme } from "@radix-ui/themes";
 import Toaster from "@/app/components/ui/toaster";
 import { TooltipProvider } from "@/app/components/ui/tooltip";
@@ -8,14 +8,15 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "@radix-ui/themes/styles.css";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const lato = Lato({
+  variable: "--font-lato",
   subsets: ["latin"],
+  weight: ["300", "400", "700"],
 });
 
 const RootLayout = ({
@@ -28,7 +29,7 @@ const RootLayout = ({
   return (
     <html
       lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${lato.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Theme>

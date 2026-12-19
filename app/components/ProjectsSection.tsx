@@ -52,15 +52,14 @@ const ProjectsSection = () => {
         </AnimatedSection>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {filtered.map((p, i) => (
-            <AnimatedSection key={p.title + active} delay={i * 0.1}>
+          {filtered.map((p) => (
+            <AnimatedSection key={p.title + active}>
               <div className="group relative overflow-hidden rounded-sm aspect-[4/3]">
                 <Image
                   src={p.img}
                   alt={p.alt}
                   loading="lazy"
-                  width={800}
-                  height={600}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/40 transition-colors duration-500 flex items-end">
