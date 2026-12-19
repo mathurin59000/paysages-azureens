@@ -81,8 +81,8 @@ const ReviewsSection = () => (
       </AnimatedSection>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {reviews.map((r, i) => (
-          <AnimatedSection key={r.author} delay={i * 0.08}>
+        {reviews.map((r) => (
+          <AnimatedSection key={r.author}>
             <figure className="bg-muted rounded-sm p-7 h-full border border-border flex flex-col">
               <Stars count={r.rating} />
               <blockquote className="font-body text-sm text-foreground leading-relaxed flex-1 mt-4 mb-6">

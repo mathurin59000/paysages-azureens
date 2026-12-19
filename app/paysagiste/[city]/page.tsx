@@ -60,57 +60,35 @@ function CityPageSchema({ city }: { city: ReturnType<typeof getCityData> }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness",
-        "@id": `${BASE_URL}/paysagiste-${city.slug}/#local`,
-        "name": `Paysages Azuréens — Paysagiste ${city.name}`,
+        "@type": "Service",
+        "@id": `${BASE_URL}/paysagiste-${city.slug}#service`,
+        "name": `Paysagiste ${city.name}`,
+        "serviceType": "Paysagiste",
         "description": city.metaDescription,
         "url": `${BASE_URL}/paysagiste-${city.slug}`,
-        "telephone": "+33646800912",
-        "parentOrganization": { "@id": `${BASE_URL}/#business` },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": city.name,
-          "postalCode": city.postalCode,
-          "addressCountry": "FR",
+        "provider": {
+          "@type": "HomeAndConstructionBusiness",
+          "@id": `${BASE_URL}/#business`,
+          "name": "Paysages Azuréens",
+          "url": BASE_URL,
+          "telephone": "+33646800912",
         },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": city.geo.latitude,
-          "longitude": city.geo.longitude,
-        },
-        "areaServed": {
-          "@type": "City",
-          "name": city.name,
-          "postalCode": city.postalCode,
-          "addressCountry": "FR",
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "4.9",
-          "reviewCount": city.testimonials.length,
-          "bestRating": 5,
-          "worstRating": 1,
-        },
-        "review": city.testimonials.map((t) => ({
-          "@type": "Review",
-          "author": { "@type": "Person", "name": t.author },
-          "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5, "worstRating": 1 },
-          "reviewBody": t.text,
-          "name": t.service,
-        })),
+        "areaServed": { "@type": "City", "name": city.name },
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": `Services paysagisme ${city.name}`,
           "itemListElement": city.services.map((s) => ({
             "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": s.name,
-              "description": s.description,
-              "provider": { "@id": `${BASE_URL}/#business` },
-            },
+            "itemOffered": { "@type": "Service", "name": s.name, "description": s.description },
           })),
         },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": BASE_URL },
+          { "@type": "ListItem", "position": 2, "name": `Paysagiste ${city.name}` },
+        ],
       },
       {
         "@type": "FAQPage",
@@ -218,8 +196,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </AnimatedSection>
 
             <div className="grid sm:grid-cols-2 gap-6">
-              {city.neighborhoods.areas.map((area, i) => (
-                <AnimatedSection key={area.name} delay={i * 0.1} className="flex gap-5">
+              {city.neighborhoods.areas.map((area) => (
+                <AnimatedSection key={area.name} className="flex gap-5">
                   <div className="flex-shrink-0 w-10 h-10 rounded-full bg-secondary flex items-center justify-center mt-1">
                     <MapPin className="w-4 h-4 text-primary" strokeWidth={1.5} />
                   </div>
@@ -256,8 +234,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </AnimatedSection>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {city.specificities.map((spec, i) => (
-                <AnimatedSection key={spec.title} delay={i * 0.1}>
+              {city.specificities.map((spec) => (
+                <AnimatedSection key={spec.title}>
                   <div className="bg-background rounded-sm p-8 h-full border border-border hover:shadow-lg transition-shadow duration-300">
                     <h3 className="font-heading text-xl font-semibold text-foreground mb-3">
                       {spec.title}
@@ -291,8 +269,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </AnimatedSection>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {city.services.map((service, i) => (
-                <AnimatedSection key={service.name} delay={i * 0.1}>
+              {city.services.map((service) => (
+                <AnimatedSection key={service.name}>
                   <div className="bg-muted rounded-sm p-8 h-full border border-border hover:shadow-lg transition-shadow duration-300">
                     <h3 className="font-heading text-xl font-semibold text-foreground mb-3">
                       {service.name}
@@ -328,7 +306,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               </p>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.1}>
+            <AnimatedSection>
               <div className="bg-background rounded-sm border border-border overflow-hidden">
                 {city.pricing.items.map((item, i) => (
                   <div
@@ -373,8 +351,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </AnimatedSection>
 
             <div className="grid md:grid-cols-3 gap-6">
-              {city.testimonials.map((t, i) => (
-                <AnimatedSection key={t.author} delay={i * 0.1}>
+              {city.testimonials.map((t) => (
+                <AnimatedSection key={t.author}>
                   <div className="bg-muted rounded-sm p-8 h-full border border-border flex flex-col">
                     <Quote className="w-6 h-6 text-primary mb-4 flex-shrink-0" strokeWidth={1.5} />
                     <p className="font-body text-sm text-foreground leading-relaxed flex-1 mb-6">
@@ -411,8 +389,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </AnimatedSection>
 
             <dl className="space-y-6">
-              {city.faq.map((item, i) => (
-                <AnimatedSection key={item.question} delay={i * 0.08}>
+              {city.faq.map((item) => (
+                <AnimatedSection key={item.question}>
                   <div className="bg-background rounded-sm p-8 border border-border">
                     <dt className="font-heading text-lg font-semibold text-foreground mb-3">
                       {item.question}
@@ -482,7 +460,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               </h2>
             </AnimatedSection>
 
-            <AnimatedSection delay={0.1}>
+            <AnimatedSection>
               <ul className="flex flex-wrap justify-center gap-3">
                 {getAllCitySlugs()
                   .filter((slug) => slug !== city.slug)
