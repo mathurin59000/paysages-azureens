@@ -23,12 +23,6 @@ export type CityData = {
     items: { service: string; range: string; note?: string }[];
     disclaimer: string;
   };
-  testimonials?: {
-    author: string;
-    location: string;
-    service: string;
-    text: string;
-  }[];
   faq: { question: string; answer: string }[];
 };
 
@@ -121,26 +115,6 @@ export const cities: Record<string, CityData> = {
       disclaimer:
         "Tarifs indicatifs HT pour Nice et les Alpes-Maritimes. Devis gratuit personnalisé sous 24h.",
     },
-    testimonials: [
-      {
-        author: "Marie-Hélène R.",
-        location: "Cimiez, Nice",
-        service: "Création de jardin en terrasse",
-        text: "Nous avions un terrain en pente difficile à aménager. L'équipe a proposé un projet en restanques avec des oliviers et des lavandes qui s'intègre parfaitement dans le quartier. Le rendu est au-delà de nos espérances et nos voisins nous demandent régulièrement le contact du paysagiste.",
-      },
-      {
-        author: "Jean-Paul M.",
-        location: "Fabron, Nice",
-        service: "Entretien annuel",
-        text: "Je fais appel à Paysages Azuréens depuis deux ans pour l'entretien de mon jardin de 800 m². Ponctuels, professionnels, ils connaissent mon jardin comme le leur. La taille des palmiers et des haies est impeccable à chaque passage.",
-      },
-      {
-        author: "Sophie et Marc D.",
-        location: "Mont-Boron, Nice",
-        service: "Aménagement piscine et jardin",
-        text: "Rénovation complète du jardin autour de la piscine. Dallage en pierre naturelle, massifs méditerranéens, éclairage LED extérieur. L'équipe a su comprendre notre vision dès la première réunion et le résultat est vraiment luxueux.",
-      },
-    ],
     faq: [
       {
         question: "Dans quels quartiers de Nice intervenez-vous ?",
@@ -248,26 +222,6 @@ export const cities: Record<string, CityData> = {
       disclaimer:
         "Tarifs indicatifs HT pour Cannes et le secteur cannois. Devis gratuit personnalisé sous 24h.",
     },
-    testimonials: [
-      {
-        author: "Catherine L.",
-        location: "La Californie, Cannes",
-        service: "Création jardin et piscine paysagée",
-        text: "Notre villa avait un jardin vieillissant qui ne correspondait plus à l'image que nous voulions donner à notre propriété. Paysages Azuréens a su créer un espace extérieur luxueux avec une végétation méditerranéenne abondante autour de la piscine. Le résultat est spectaculaire et nos locataires saisonniers ne tarissent pas d'éloges.",
-      },
-      {
-        author: "Philippe W.",
-        location: "Le Cannet",
-        service: "Contrat d'entretien annuel",
-        text: "Je réside principalement à Paris et j'avais besoin d'un paysagiste de confiance pour gérer mon jardin en mon absence. Le service avec compte-rendu photos mensuels est parfait. Je reçois des photos après chaque intervention et mon jardin est toujours impeccable à mon arrivée.",
-      },
-      {
-        author: "Isabelle & François T.",
-        location: "Mougins",
-        service: "Aménagement jardin provençal",
-        text: "Nous souhaitions un jardin provençal authentique autour de notre bastide. L'équipe a intégré des oliviers centenaires, des lavandes, des rosiers anciens et un potager aromatique. Chaque détail a été pensé. Nous avons exactement le jardin dont nous rêvions.",
-      },
-    ],
     faq: [
       {
         question: "Intervenez-vous sur les Îles de Lérins ou en bateau ?",
@@ -375,26 +329,6 @@ export const cities: Record<string, CityData> = {
       disclaimer:
         "Tarifs indicatifs HT pour Antibes et les Alpes-Maritimes. Devis gratuit personnalisé sous 24h.",
     },
-    testimonials: [
-      {
-        author: "Nathalie B.",
-        location: "Cap d'Antibes",
-        service: "Entretien de parc de villa",
-        text: "Nous possédons une villa sur le Cap depuis dix ans et nous avons changé plusieurs fois de paysagiste. Paysages Azuréens est de loin le meilleur que nous ayons eu : ponctualité, soin des plantes remarquables présentes sur notre propriété, et véritable conseil horticole. Notre olivier centenaire n'a jamais été aussi bien taillé.",
-      },
-      {
-        author: "Thomas et Aurélie P.",
-        location: "Juan-les-Pins",
-        service: "Création jardin bord de mer",
-        text: "Projet délicat car notre jardin est à 50 mètres de la mer. L'équipe a sélectionné des plantes parfaitement adaptées aux embruns : tamaris, agaves, graminées ornementales. Un an après la plantation, tout prospère et notre jardin est le plus beau de la résidence.",
-      },
-      {
-        author: "Michel D.",
-        location: "Vieille ville, Antibes",
-        service: "Aménagement de patio",
-        text: "Je n'espérais pas grand-chose de ma courette de 20 m² encombrée et sombre. L'équipe a tout transformé : pergola couverte de jasmin, bacs de plantes méditerranéennes, fontaine murale. Un espace intime et parfumé que j'utilise toute l'année.",
-      },
-    ],
     faq: [
       {
         question: "Intervenez-vous sur tout Antibes, y compris Juan-les-Pins ?",
@@ -502,26 +436,6 @@ export const cities: Record<string, CityData> = {
       disclaimer:
         "Tarifs indicatifs HT pour Grasse et l'arrière-pays grassois. Devis gratuit personnalisé sous 24h.",
     },
-    testimonials: [
-      {
-        author: "Bernard et Colette A.",
-        location: "Mougins",
-        service: "Création jardin provençal",
-        text: "Nous voulions un jardin provençal authentique autour de notre mas, avec des oliviers, des lavandes et une vigne. L'équipe a parfaitement saisi notre vision et a créé un espace qui ressemble vraiment à la Provence que nous aimons. Deux ans après, les plantes sont magnifiques et le jardin demande peu d'entretien.",
-      },
-      {
-        author: "Élodie M.",
-        location: "Valbonne",
-        service: "Aménagement et arrosage automatique",
-        text: "Nouveau jardin pour notre villa à Valbonne, avec mise en place d'un système d'arrosage connecté. L'équipe a été très professionnelle : respect des délais, propreté du chantier et très bons conseils sur les plantes peu gourmandes en eau. Notre facture d'eau a baissé de moitié.",
-      },
-      {
-        author: "Jean-Marc R.",
-        location: "Le Bar-sur-Loup",
-        service: "Restauration de restanques",
-        text: "Des restanques centenaires qui s'effondrant progressivement menaçaient mon oliveraie. L'équipe est intervenue rapidement avec une technique de pierre sèche traditionnelle. Le travail est soigné, solide et s'intègre parfaitement dans le paysage. Mon oliveraie est désormais sécurisée pour les prochaines décennies.",
-      },
-    ],
     faq: [
       {
         question: "Intervenez-vous dans les villages autour de Grasse ?",

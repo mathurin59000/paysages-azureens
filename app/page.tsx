@@ -6,7 +6,6 @@ import ProjectsSection from "@/app/components/ProjectsSection";
 import WhyUsSection from "@/app/components/WhyUsSection";
 import ContactSection from "@/app/components/ContactSection";
 import Footer from "@/app/components/Footer";
-import ReviewsSection from "@/app/components/ReviewsSection";
 import { otherCommunes } from "@/app/lib/cities";
 import logoImg from "@/assets/logo_round_288x288.webp";
 import heroImg from "@/assets/hero-garden.webp";
@@ -135,7 +134,6 @@ const HomePage = () => (
       <ServicesSection />
       <ProjectsSection />
       <WhyUsSection />
-      <ReviewsSection />
       <ContactSection />
     </main>
     <Footer />

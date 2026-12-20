@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { MapPin, Phone, Quote } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { getCityData, getAllCitySlugs } from "@/app/lib/cities";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
@@ -330,46 +330,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 {city.pricing.disclaimer}
               </p>
             </AnimatedSection>
-          </div>
-        </section>
-        )}
-
-        {/* Témoignages */}
-        {city.testimonials && (
-        <section
-          aria-labelledby="testimonials-title"
-          className="py-24 md:py-32 bg-background"
-        >
-          <div className="container max-w-6xl">
-            <AnimatedSection className="text-center mb-16">
-              <p className="font-body text-sm tracking-widest uppercase text-muted-foreground mb-3">
-                Témoignages
-              </p>
-              <h2
-                id="testimonials-title"
-                className="font-heading text-3xl md:text-5xl font-semibold text-foreground"
-              >
-                Ils nous ont confié leur jardin à {city.name}
-              </h2>
-            </AnimatedSection>
-
-            <div className="grid md:grid-cols-3 gap-6">
-              {city.testimonials.map((t) => (
-                <AnimatedSection key={t.author}>
-                  <div className="bg-muted rounded-sm p-8 h-full border border-border flex flex-col">
-                    <Quote className="w-6 h-6 text-primary mb-4 flex-shrink-0" strokeWidth={1.5} />
-                    <p className="font-body text-sm text-foreground leading-relaxed flex-1 mb-6">
-                      {t.text}
-                    </p>
-                    <div className="border-t border-border pt-4">
-                      <p className="font-body text-sm font-semibold text-foreground">{t.author}</p>
-                      <p className="font-body text-xs text-muted-foreground">{t.location}</p>
-                      <p className="font-body text-xs text-primary mt-1 uppercase tracking-wide">{t.service}</p>
-                    </div>
-                  </div>
-                </AnimatedSection>
-              ))}
-            </div>
           </div>
         </section>
         )}
